@@ -1,0 +1,53 @@
+{
+	"name": "snapshots",
+	"dependencies": {
+		"@mozilla/readability": "^0.6.0",
+		"clsx": "^2.1.1",
+		"dompurify": "^3.4.15",
+		"highlight.js": "^11.12.0",
+		"hono": "4.11.1",
+		"markdown-it": "^15.0.1",
+		"marked": "^18.0.12",
+		"modern-screenshot": "^4.7.0",
+		"qrcode": "^1.5.4",
+		"react": "19.2.1",
+		"react-dom": "19.2.1",
+		"sanitize-html": "^2.17.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "^1.44.0",
+		"@cloudflare/workers-types": "^5.20260911.1",
+		"@eslint/js": "9.39.1",
+		"@testing-library/jest-dom": "^7.0.1",
+		"@testing-library/react": "^16.3.3",
+		"@testing-library/user-event": "^14.6.7",
+		"@types/node": "24.10.1",
+		"@types/qrcode": "^1.5.6",
+		"@types/react": "19.2.7",
+		"@types/react-dom": "19.2.3",
+		"@vitejs/plugin-react": "5.1.1",
+		"eslint": "9.39.2",
+		"eslint-plugin-react-hooks": "7.0.1",
+		"eslint-plugin-react-refresh": "0.4.24",
+		"globals": "16.5.0",
+		"happy-dom": "^20.14.3",
+		"typescript": "5.9.3",
+		"typescript-eslint": "8.48.0",
+		"vite": "^7.0.0",
+		"vitest": "^5.0.0",
+		"wrangler": "^4.130.0"
+	},
+	"private": true,
+	"scripts": {
+		"build": "tsc -b && vite build",
+		"cf-typegen": "wrangler types",
+		"check": "tsc && vite build && wrangler deploy --dry-run",
+		"deploy": "wrangler deploy",
+		"dev": "vite",
+		"lint": "eslint .",
+		"preview": "npm run build && vite preview",
+		"test": "vitest run",
+		"build:site": "vite build --config vite.site.config.ts"
+	},
+	"type": "module"
+}

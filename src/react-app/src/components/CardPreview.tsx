@@ -1,0 +1,36 @@
+type CardVariant = "og" | "portrait";
+
+type CardPreviewProps = {
+	title: string;
+	description?: string | null;
+	coverImage?: string;
+	sourceUrl?: string;
+	variant: CardVariant;
+	darkPaper: boolean;
+};
+
+export function CardPreview(props: CardPreviewProps) {
+	const portrait = props.variant === "portrait";
+
+	return (
+		<section
+			className={`paper paper-card ${portrait ? "paper-portrait" : "paper-og"} ${props.darkPaper ? "paper-dark" : ""}`}
+		>
+			{props.coverImage ? (
+				<div className="card-cover">
+					<img src={props.coverImage} alt="封面图" referrerPolicy="no-referrer" />
+				</div>
+			) : (
+				<div className="card-cover card-cover-fallback" />
+			)}
+			<div className="card-copy">
+				<p className="card-kicker">Share Ready</p>
+				<h2>{props.title}</h2>
+				<p>{props.description || "把 URL 和 Markdown 变成可分享的图片。"}</p>
+				{props.sourceUrl ? (
+					<span className="card-source">{new URL(props.sourceUrl).hostname}</span>
+				) : null}
+			</div>
+		</section>
+	);
+}
