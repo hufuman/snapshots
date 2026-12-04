@@ -6,22 +6,22 @@ describe("extractFromHtml", () => {
 		const html = `
       <html>
         <head>
-          <title>示例页面</title>
-          <meta property="og:title" content="OG 标题" />
-          <meta property="og:description" content="OG 摘要" />
+          <title>Sample page</title>
+          <meta property="og:title" content="OG Title" />
+          <meta property="og:description" content="OG summary" />
         </head>
         <body>
           <article>
-            <h1>正文标题</h1>
-            <p>这是一段正文内容。</p>
+            <h1>Body Title</h1>
+            <p>This is some body content.</p>
           </article>
         </body>
       </html>
     `;
 		const result = extractFromHtml(html, "https://example.com/post");
-		expect(result.title).toContain("标题");
-		expect(result.contentHtml).toContain("正文内容");
-		expect(result.ogTitle).toBe("OG 标题");
+		expect(result.title).toContain("Title");
+		expect(result.contentHtml).toContain("body content");
+		expect(result.ogTitle).toBe("OG Title");
 		expect(result.sourceUrl).toBe("https://example.com/post");
 	});
 
@@ -29,20 +29,20 @@ describe("extractFromHtml", () => {
 		const html = `
       <html>
         <head>
-          <meta property="og:title" content="Fallback 标题" />
-          <meta property="og:description" content="Fallback 描述" />
+          <meta property="og:title" content="Fallback title" />
+          <meta property="og:description" content="Fallback description" />
         </head>
         <body></body>
       </html>
     `;
 		const result = extractFromHtml(html, "https://example.com/empty");
-		expect(result.title).toBe("Fallback 标题");
-		expect(result.contentHtml).toContain("Fallback 描述");
+		expect(result.title).toBe("Fallback title");
+		expect(result.contentHtml).toContain("Fallback description");
 	});
 
 	it("uses Open Graph text when the visible body is a social login wall", () => {
 		const tweet =
-			"Kimi的面试确实有点东西的。\n推了个朋友去面了Kimi，他给我说了下二面面试官的面试办法。";
+			"Kimi's interviews really are something.\nI referred a friend there and they told me how the second-round interviewer runs things.";
 		const html = `
       <html>
         <head>
@@ -67,7 +67,7 @@ describe("extractFromHtml", () => {
 			"https://x.com/jakevin7/status/2097959709445587175",
 		);
 		expect(result.title).toBe("kabikabi (@jakevin7) on X");
-		expect(result.contentHtml).toContain("Kimi的面试确实有点东西的");
+		expect(result.contentHtml).toContain("Kimi's interviews really are something");
 		expect(result.contentHtml).not.toContain("Continue with phone");
 		expect(result.contentHtml).not.toContain("Log in with username or email");
 	});
@@ -76,37 +76,37 @@ describe("extractFromHtml", () => {
 		const html = `
       <html>
         <head>
-          <title>如何设计登录页</title>
-          <meta property="og:title" content="如何设计登录页" />
-          <meta property="og:description" content="设计登录页时的几条原则。" />
+          <title>How to design a login page</title>
+          <meta property="og:title" content="How to design a login page" />
+          <meta property="og:description" content="A few principles for designing login pages." />
         </head>
         <body>
           <article>
-            <h1>如何设计登录页</h1>
-            <p>不要只写 Continue with phone，还要提供 Log in with username or email。</p>
-            <p>See what’s happening and join the conversation 这种口号通常属于社交产品。</p>
-            <p>真正的正文应该解释信息架构、错误提示和可访问性，而不是把用户拦在墙外。</p>
+            <h1>How to design a login page</h1>
+            <p>Don't only offer Continue with phone; also provide Log in with username or email.</p>
+            <p>A slogan like See what’s happening and join the conversation usually belongs to a social product.</p>
+            <p>A real article should explain information architecture, error messages and accessibility instead of walling users out.</p>
           </article>
         </body>
       </html>
     `;
 		const result = extractFromHtml(html, "https://example.com/login-ux");
-		expect(result.contentHtml).toContain("不要只写 Continue with phone");
-		expect(result.contentHtml).toContain("真正的正文应该解释信息架构");
+		expect(result.contentHtml).toContain("Don't only offer Continue with phone");
+		expect(result.contentHtml).toContain("A real article should explain information architecture");
 	});
 
 	it("uses JSON-LD articleBody instead of a short Open Graph excerpt", () => {
 		const html = `
       <html>
         <head>
-          <title>完整文章</title>
-          <meta property="og:title" content="完整文章" />
-          <meta property="og:description" content="这只是摘要…" />
+          <title>Full article</title>
+          <meta property="og:title" content="Full article" />
+          <meta property="og:description" content="This is only an excerpt…" />
           <script type="application/ld+json">
             {
               "@type": "Article",
-              "headline": "完整文章",
-              "articleBody": "这是完整正文的第一段，包含摘要里没有的细节。\\n第二段继续把论点和数据写完，不能只用省略号摘要。"
+              "headline": "Full article",
+              "articleBody": "This is the first paragraph of the full text, with details missing from the excerpt.\\nThe second paragraph finishes the argument and the data instead of stopping at an ellipsis."
             }
           </script>
         </head>
@@ -114,26 +114,26 @@ describe("extractFromHtml", () => {
       </html>
     `;
 		const result = extractFromHtml(html, "https://example.com/full-article");
-		expect(result.contentHtml).toContain("包含摘要里没有的细节");
-		expect(result.contentHtml).toContain("不能只用省略号摘要");
-		expect(result.contentHtml).not.toMatch(/<p>这只是摘要…<\/p>/);
+		expect(result.contentHtml).toContain("with details missing from the excerpt");
+		expect(result.contentHtml).toContain("instead of stopping at an ellipsis");
+		expect(result.contentHtml).not.toMatch(/<p>This is only an excerpt…<\/p>/);
 	});
 
 	it("embeds og:image and sr-only text for X posts with SSR markup", () => {
 		const full =
-			"推文正文第一段。\n\n（1）列表示例。\n\n（2）第二段完整内容不应丢失。";
+			"First paragraph of the post.\n\n(1) A list item.\n\n(2) The second part must not be lost.";
 		const html = `
       <html>
         <head>
           <meta property="og:title" content="ruanyf (@ruanyf) on X" />
-          <meta property="og:description" content="推文正文第一段。" />
+          <meta property="og:description" content="First paragraph of the post." />
           <meta property="og:image" content="https://pbs.twimg.com/media/Example?format=webp&amp;name=large" />
         </head>
         <body>
           <h1 class="sr-only">ruanyf on X: "${full}"</h1>
           <article>
             <img src="https://pbs.twimg.com/media/Example?format=webp&amp;name=large" />
-            <p>推文正文第一段。</p>
+            <p>First paragraph of the post.</p>
           </article>
         </body>
       </html>
@@ -142,7 +142,7 @@ describe("extractFromHtml", () => {
 			html,
 			"https://x.com/ruanyf/status/2115979000384553316",
 		);
-		expect(result.contentHtml).toContain("第二段完整内容不应丢失");
+		expect(result.contentHtml).toContain("The second part must not be lost");
 		expect(result.contentHtml).toContain('class="embed-media"');
 		expect(result.contentHtml).toContain("data-remote-src=");
 		expect(result.contentHtml).toContain("pbs.twimg.com/media/Example");
@@ -151,13 +151,13 @@ describe("extractFromHtml", () => {
 
 	it("keeps the full social post when Open Graph text is truncated", () => {
 		const full =
-			"这是一条被截断的长推文前半段，后面还有后半段完整内容，不应该只用省略号摘要。";
+			"This is the first half of a long post that got truncated, and the full second half follows and must not be replaced by an ellipsis.";
 		const html = `
       <html>
         <head>
-          <title>user on X: "这是一条被截断的长推文前半段…" / X</title>
+          <title>user on X: "This is the first half of a long post that got truncated…" / X</title>
           <meta property="og:title" content="user (@user) on X" />
-          <meta property="og:description" content="这是一条被截断的长推文前半段…" />
+          <meta property="og:description" content="This is the first half of a long post that got truncated…" />
           <script type="application/ld+json">
             {
               "@type": "SocialMediaPosting",
@@ -178,7 +178,7 @@ describe("extractFromHtml", () => {
 			html,
 			"https://x.com/user/status/1234567890123456789",
 		);
-		expect(result.contentHtml).toContain("后面还有后半段完整内容");
-		expect(result.contentHtml).not.toMatch(/<p>这是一条被截断的长推文前半段…<\/p>/);
+		expect(result.contentHtml).toContain("the full second half follows");
+		expect(result.contentHtml).not.toMatch(/<p>This is the first half of a long post that got truncated…<\/p>/);
 	});
 });

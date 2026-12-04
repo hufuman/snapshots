@@ -75,24 +75,40 @@ function App() {
 				extracted,
 				markdownHtml,
 			}),
-		// lang 变化时占位文案要跟着换
+		// Placeholder text must follow language changes
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 		[resolvedUrl, markdownInput, extracted, markdownHtml, lang],
 	);
 
-	async function handleFetchUrl() {
+	// Bookmarklet / share link: /snapshots/?url=<address> extracts the page on load
+	useEffect(() => {
+		const url = new URL(location.href);
+		const shared = url.searchParams.get("url") ?? url.searchParams.get("text");
+		if (!shared) {
+			return;
+		}
+		url.searchParams.delete("url");
+		url.searchParams.delete("text");
+		history.replaceState(null, "", url);
+		setUrlInput(shared);
+		void handleFetchUrl(shared);
+		// Run once on first load
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	async function handleFetchUrl(input: string = urlInput) {
 		setError(null);
 		setNotice(null);
-		if (!urlInput.trim()) {
+		if (!input.trim()) {
 			setError(d.errNoUrl);
 			return;
 		}
-		const fetchUrl = extractFirstHttpUrl(urlInput);
+		const fetchUrl = extractFirstHttpUrl(input);
 		if (!fetchUrl) {
 			setError(d.errBadUrl);
 			return;
 		}
-		if (fetchUrl !== urlInput.trim()) {
+		if (fetchUrl !== input.trim()) {
 			setUrlInput(fetchUrl);
 		}
 		setLoading(true);
@@ -191,7 +207,7 @@ function App() {
 							value={urlInput}
 							onChange={(e) => setUrlInput(e.target.value)}
 						/>
-						<button onClick={handleFetchUrl} disabled={loading}>
+						<button onClick={() => handleFetchUrl()} disabled={loading}>
 							{loading ? d.fetching : d.fetch}
 						</button>
 						<textarea

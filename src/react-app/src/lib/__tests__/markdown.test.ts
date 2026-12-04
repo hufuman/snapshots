@@ -3,10 +3,10 @@ import { renderMarkdown } from "../markdown";
 
 describe("renderMarkdown", () => {
 	it("renders headings and strong text", () => {
-		const html = renderMarkdown("# 标题\n\n这里有 **加粗** 文本");
+		const html = renderMarkdown("# Heading\n\nSome **bold** text");
 		expect(html).toContain("<h1");
-		expect(html).toContain("标题");
-		expect(html).toContain("<strong>加粗</strong>");
+		expect(html).toContain("Heading");
+		expect(html).toContain("<strong>bold</strong>");
 	});
 
 	it("sanitizes script tags", () => {

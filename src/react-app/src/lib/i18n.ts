@@ -1,4 +1,4 @@
-// 与 dotapps.dev 主站共用 localStorage 'lang'（值为路径代码 en / zh-hans / zh-hant / ja / fr）
+// Shares the localStorage 'lang' key with the dotapps.dev site (values are path codes: en / zh-hans / zh-hant / ja / fr)
 export const LANGS = [
 	{ code: "en", html: "en", label: "English" },
 	{ code: "zh-hans", html: "zh-Hans", label: "简体中文" },
@@ -204,7 +204,7 @@ function isLang(value: unknown): value is Lang {
 }
 
 export function detectLang(): Lang {
-	// 从主站页面跳过来时带 ?lang=xx，优先级最高
+	// ?lang=xx is set when arriving from the main site and takes top priority
 	if (typeof location !== "undefined") {
 		const fromUrl = new URLSearchParams(location.search).get("lang");
 		if (isLang(fromUrl)) return fromUrl;
@@ -213,7 +213,7 @@ export function detectLang(): Lang {
 		const saved = localStorage.getItem("lang");
 		if (isLang(saved)) return saved;
 	} catch {
-		// 隐私模式等情况下 localStorage 不可用
+		// localStorage may be unavailable (e.g. private browsing)
 	}
 	const list =
 		typeof navigator === "undefined"
@@ -254,10 +254,11 @@ export function t(): Dict {
 	return DICTS[current];
 }
 
-// 把 Worker 返回的英文错误码翻译成当前语言
+// Translate the English error messages returned by the Worker into the current language
 export function translateApiError(message: string | undefined): string {
 	const d = t();
 	if (!message) return d.errFetch;
+	if (message === "Missing url parameter") return d.errNoUrl;
 	if (message === "URL is not allowed") return d.errNotAllowed;
 	if (message === "URL did not return HTML") return d.errNotHtml;
 	const m = message.match(/^Target request failed \((\d+)\)$/);

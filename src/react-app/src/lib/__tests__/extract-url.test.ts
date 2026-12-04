@@ -11,18 +11,25 @@ describe("extractFirstHttpUrl", () => {
 	it("extracts the first URL from mixed text", () => {
 		expect(
 			extractFirstHttpUrl(
-				"看看这条 https://x.com/ruanyf/status/2115979000384553316?a=1 很有意思",
+				"Check this out https://x.com/ruanyf/status/2115979000384553316?a=1 pretty interesting",
 			),
 		).toBe("https://x.com/ruanyf/status/2115979000384553316?a=1");
 	});
 
 	it("strips trailing punctuation after the URL", () => {
+		expect(extractFirstHttpUrl("Shared: https://example.com/article.")).toBe(
+			"https://example.com/article",
+		);
+	});
+
+	it("strips trailing full-width CJK punctuation after the URL", () => {
+		// CJK fixture on purpose: full-width colon and ideographic full stop
 		expect(
-			extractFirstHttpUrl("分享：https://example.com/article。"),
+			extractFirstHttpUrl("\u5206\u4EAB\uFF1Ahttps://example.com/article\u3002"),
 		).toBe("https://example.com/article");
 	});
 
 	it("returns null when no URL is present", () => {
-		expect(extractFirstHttpUrl("只有文字，没有链接")).toBeNull();
+		expect(extractFirstHttpUrl("Just text, no link here")).toBeNull();
 	});
 });

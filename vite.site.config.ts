@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-// 给 dotapps.dev 构建前端：产物放进主站 dist/snapshots/，Worker 由主站 wrangler.jsonc 打包
+// Frontend build for dotapps.dev: output goes to the site's dist/snapshots/; the Worker is bundled by the site's wrangler.jsonc
 export default defineConfig({
 	base: "/snapshots/",
 	plugins: [react()],

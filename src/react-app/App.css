@@ -494,7 +494,7 @@ button:disabled {
 	}
 }
 
-/* dotapps.dev 站点导航条 */
+/* dotapps.dev site nav bar */
 .sitebar {
 	display: flex;
 	justify-content: space-between;

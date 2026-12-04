@@ -77,8 +77,9 @@ export function DocumentPreview(props: DocumentPreviewProps) {
 		const flow = flowRef.current;
 		if (!paper || !flow || !props.qrUrl) {
 			paper?.style.setProperty("--qr-extra-pad", "0px");
+			// No reset of qrPlacement needed: the QR is only rendered while qrUrl is set,
+			// and a fresh placement is computed when it comes back.
 			placementRef.current = null;
-			setQrPlacement(null);
 			return;
 		}
 

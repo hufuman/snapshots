@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { urlPlaceholderHtml, resolvePreview } from "../preview-mode";
 
 const extracted = {
-	title: "提取标题",
-	contentHtml: "<article><p>提取正文</p></article>",
+	title: "Extracted title",
+	contentHtml: "<article><p>Extracted body</p></article>",
 	sourceUrl: "https://example.com/final",
 };
 
@@ -17,8 +17,8 @@ describe("resolvePreview", () => {
 		});
 
 		expect(preview).toEqual({
-			title: "提取标题",
-			contentHtml: "<article><p>提取正文</p></article>",
+			title: "Extracted title",
+			contentHtml: "<article><p>Extracted body</p></article>",
 			sourceUrl: "https://example.com/final",
 			qrUrl: "https://example.com/post",
 		});
@@ -32,7 +32,7 @@ describe("resolvePreview", () => {
 			markdownHtml: "<h1>Markdown</h1>",
 		});
 
-		expect(preview.title).toBe("网页提取预览");
+		expect(preview.title).toBe("Web page preview");
 		expect(preview.contentHtml).toBe(urlPlaceholderHtml());
 		expect(preview.sourceUrl).toBeUndefined();
 		expect(preview.qrUrl).toBe("https://example.com/draft");
@@ -54,13 +54,13 @@ describe("resolvePreview", () => {
 	it("uses markdown content and URL QR when both are filled", () => {
 		const preview = resolvePreview({
 			url: "https://example.com/share",
-			markdown: "# 卡片",
+			markdown: "# Card",
 			extracted,
-			markdownHtml: "<h1>卡片</h1>",
+			markdownHtml: "<h1>Card</h1>",
 		});
 
 		expect(preview).toEqual({
-			contentHtml: "<h1>卡片</h1>",
+			contentHtml: "<h1>Card</h1>",
 			qrUrl: "https://example.com/share",
 		});
 	});

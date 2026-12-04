@@ -17,14 +17,14 @@ describe("content-images", () => {
 
 		const root = document.createElement("article");
 		root.innerHTML =
-			'<section class="paper-content"><figure class="embed-media" data-remote-src="https://example.invalid/broken.png"></figure><p>正文</p></section>';
+			'<section class="paper-content"><figure class="embed-media" data-remote-src="https://example.invalid/broken.png"></figure><p>Body</p></section>';
 		document.body.appendChild(root);
 
 		normalizePreviewImages(root);
 		await prepareImagesForCapture(root);
 
 		expect(root.querySelector(".embed-media")).toBeNull();
-		expect(root.querySelector(".paper-content p")?.textContent).toBe("正文");
+		expect(root.querySelector(".paper-content p")?.textContent).toBe("Body");
 		root.remove();
 	});
 

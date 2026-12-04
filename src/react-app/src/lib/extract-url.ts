@@ -1,7 +1,9 @@
 const HTTP_URL_PATTERN = /\bhttps?:\/\/[^\s<>"'`)\]}]+/gi;
 
+// Trailing ASCII punctuation plus full-width CJK punctuation
+// (\uFF0C \u3002 \uFF1B \uFF1A \uFF01 \uFF1F \u3001).
 function trimTrailingUrlPunctuation(value: string): string {
-	return value.replace(/[.,;:!?)\]}>，。；：！？、]+$/u, "");
+	return value.replace(/[.,;:!?)\]}>\uFF0C\u3002\uFF1B\uFF1A\uFF01\uFF1F\u3001]+$/u, "");
 }
 
 function normalizeCandidate(value: string): string | null {

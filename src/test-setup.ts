@@ -1,2 +1,2 @@
-// 测试断言基于简体中文文案
-localStorage.setItem("lang", "zh-hans");
+// Test assertions are written against the English UI strings
+localStorage.setItem("lang", "en");

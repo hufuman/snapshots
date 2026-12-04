@@ -18,7 +18,7 @@ export function CardPreview(props: CardPreviewProps) {
 		>
 			{props.coverImage ? (
 				<div className="card-cover">
-					<img src={props.coverImage} alt="封面图" referrerPolicy="no-referrer" />
+					<img src={props.coverImage} alt="Cover image" referrerPolicy="no-referrer" />
 				</div>
 			) : (
 				<div className="card-cover card-cover-fallback" />
@@ -26,7 +26,7 @@ export function CardPreview(props: CardPreviewProps) {
 			<div className="card-copy">
 				<p className="card-kicker">Share Ready</p>
 				<h2>{props.title}</h2>
-				<p>{props.description || "把 URL 和 Markdown 变成可分享的图片。"}</p>
+				<p>{props.description || "Turn URLs and Markdown into shareable images."}</p>
 				{props.sourceUrl ? (
 					<span className="card-source">{new URL(props.sourceUrl).hostname}</span>
 				) : null}
