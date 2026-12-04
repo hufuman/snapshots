@@ -1,0 +1,23 @@
+src/react-app/App.css
+  s_4ef22111db7f96::t_9ff4e35022c179 1-556
+src/react-app/App.tsx
+  s_4ef22111db7f96::t_4861f4d7fef4b6 1-250
+src/react-app/src/lib/i18n.ts
+  s_4ef22111db7f96::t_3c476237c9bb68 1-266
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "a49228a4465e4fc43220aff3bccd08a7d1b1a7ee",
+  "prompts": {},
+  "sessions": {
+    "s_4ef22111db7f96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5b577f9-ffb6-4130-890b-f7667ed8f409",
+        "model": "unknown"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    }
+  }
+}
