@@ -1,0 +1,79 @@
+vite.site.config.ts
+  s_4ef22111db7f96::t_017ceb85addcaf 1-14
+src/react-app/App.css
+  s_4ef22111db7f96::t_66d08df621876a 496-539
+  s_4ef22111db7f96::t_900a3678c7f12f 540-556
+src/worker/index.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 4,8,36
+src/react-app/src/__tests__/app.test.tsx
+  s_4ef22111db7f96::t_bb80e8a7925949 115,143
+src/react-app/src/components/DocumentPreview.tsx
+  s_4ef22111db7f96::t_6dfae4a944645b 6,150
+src/react-app/src/lib/__tests__/preview-mode.test.ts
+  s_4ef22111db7f96::t_bb80e8a7925949 2,36,77
+src/react-app/src/lib/extract.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 2,81,197-198,219
+src/worker/__tests__/index.test.ts
+  s_4ef22111db7f96::t_9df0749de02fa8 4
+  s_4ef22111db7f96::t_faa0f677b30a55 10,30,48
+src/shared/paths.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 1-4
+src/worker/fetch-html.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 32
+src/react-app/src/lib/i18n.ts
+  s_4ef22111db7f96::t_aed40afbcf7f54 1-266
+src/react-app/App.tsx
+  s_4ef22111db7f96::t_66d08df621876a 1,13-20,22,39-58,78-80,87,92,117,120,124,126,144,146,152-176,179-180,186,190,195,198,203,206,210,212-214,216,221,223,231
+src/worker/fetch-image.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 28
+index.html
+  s_4ef22111db7f96::t_017ceb85addcaf 2,5-6,8
+src/test-setup.ts
+  s_4ef22111db7f96::t_bb80e8a7925949 1-2
+wrangler.json
+  s_b15d799c03b586::t_b3118bd2e15d45 14
+README.md
+  s_b15d799c03b586::t_1a9d330d0eeef5 1,3-7,9-13,15-20,22,24,26,28-33,35,37,39,41,43,45-49,52-56,59-61,64-67,70,72,75-76,79-81,83-84,86,88
+package-lock.json
+  s_b15d799c03b586::t_a06c57975ca553 48,288,371,391,407,423,439,455,471,487,503,519,535,551,567,583,599,615,631,647,663,679,695,711,727,743,759,775,791,807,823,839,855,871,887,928,948,1073,2338,2355,2799,2819,2847,2853,2880,2893,2945,2955,2985,3014,3020,3026,3326,3353,3402,3432,3441,3522,3544,3573,3599,3609,3678,3691,3714,3729,3737,3756,3761,3768,3785,3796,3810,3825,3833,3857,3862,3884,4142,4161,4285,4326,4371,4388,4409,4457,4476,4497,4609,4631,4682,4692,4701,4727,4742,4753,4764,4769,4778,4798,4814,4830,4846,4862,4878,4900,4922,4938,4954,4970,4986,5002,5018,5034,5050,5066,5082,5104,5126,5148,5170,5192,5214,5236,5258,5277,5296,5315,5334,5346,5390,5399,5432,5479,5542,5563,5620,5666,5681,5704,5712,5749,5766,5779,5787,5848,5881,5967,5982,5988,5994,6007,6018,6056,6065,6163,6311,6393,6418,6423,6472,6507,6523,6539,6555,6571,7071,7088,7108,7143,7155,7176,7188,7200,7211,7225
+package.json
+  s_4ef22111db7f96::t_017ceb85addcaf 2,49-50
+README.zh-CN.md
+  s_b15d799c03b586::t_1a9d330d0eeef5 1-56
+src/react-app/src/lib/preview-mode.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 2,4-6,41-42,49
+src/react-app/src/lib/__tests__/content-images.test.ts
+  s_4ef22111db7f96::t_bb80e8a7925949 43
+LICENSE
+  s_b15d799c03b586::t_1a9d330d0eeef5 1-21
+.gitignore
+  s_b15d799c03b586::t_1a9d330d0eeef5 202-204
+src/react-app/src/lib/capture.ts
+  s_4ef22111db7f96::t_6dfae4a944645b 3,39
+vitest.config.ts
+  s_4ef22111db7f96::t_bb80e8a7925949 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "72f82b3a0746539eb26ae09c1f9b5cb60c216b0e",
+  "prompts": {},
+  "sessions": {
+    "s_4ef22111db7f96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b5b577f9-ffb6-4130-890b-f7667ed8f409",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    },
+    "s_b15d799c03b586": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ed4547b-25a6-4aa9-b850-bcf3dde61e72",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "hufuman <hufuman@users.noreply.github.com>"
+    }
+  }
+}
