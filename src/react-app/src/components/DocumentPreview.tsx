@@ -15,6 +15,7 @@ type DocumentPreviewProps = {
 	contentHtml: string;
 	sourceUrl?: string;
 	qrUrl?: string;
+	showCredit?: boolean;
 	paperTheme: PaperTheme;
 	paperRef?: RefObject<HTMLElement | null>;
 };
@@ -121,6 +122,7 @@ export function DocumentPreview(props: DocumentPreviewProps) {
 		props.title,
 		props.sourceUrl,
 		qrSrc,
+		props.showCredit,
 	]);
 
 	return (
@@ -141,6 +143,9 @@ export function DocumentPreview(props: DocumentPreviewProps) {
 					className="paper-content markdown-body"
 					dangerouslySetInnerHTML={{ __html: props.contentHtml }}
 				/>
+				{props.showCredit ? (
+					<p className="paper-credit">dotapps.dev/snapshots</p>
+				) : null}
 			</div>
 			{props.qrUrl && qrSrc && qrPlacement ? (
 				<div

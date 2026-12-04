@@ -554,3 +554,30 @@ button:disabled {
 	opacity: 1;
 	text-decoration: underline;
 }
+
+.paper-credit {
+	margin: 1.5rem 0 0;
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+	opacity: 0.45;
+}
+
+.paper-frosted .paper-credit {
+	font-weight: 500;
+}
+
+.credit-toggle {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.88rem;
+	cursor: pointer;
+}
+
+.credit-toggle input {
+	width: auto;
+	margin: 0;
+	padding: 0;
+	flex: none;
+	accent-color: #e8b44a;
+}

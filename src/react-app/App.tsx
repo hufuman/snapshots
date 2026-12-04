@@ -28,6 +28,8 @@ const PAPER_CAPTURE_BG: Record<PaperTheme, string | null> = {
 	light: "#f8f0df",
 };
 
+const CREDIT_KEY = "snapshots.credit";
+
 function App() {
 	const paperRef = useRef<HTMLElement | null>(null);
 	const [urlInput, setUrlInput] = useState("");
@@ -38,6 +40,23 @@ function App() {
 	const [extracted, setExtracted] = useState<ExtractedContent | null>(null);
 	const [notice, setNotice] = useState<string | null>(null);
 	const [lang, setLangState] = useState<Lang>(getLang);
+	const [showCredit, setShowCredit] = useState(() => {
+		try {
+			return localStorage.getItem(CREDIT_KEY) !== "off";
+		} catch {
+			return true;
+		}
+	});
+
+	function changeCredit(next: boolean) {
+		setShowCredit(next);
+		track(`sn_credit:${next ? "on" : "off"}`);
+		try {
+			localStorage.setItem(CREDIT_KEY, next ? "on" : "off");
+		} catch {
+			// Storage unavailable: keep the choice for this visit only
+		}
+	}
 	const d = t();
 
 	useEffect(() => {
@@ -249,6 +268,14 @@ function App() {
 					<h2>{d.export}</h2>
 					<div className="export-actions">
 						<button onClick={handleCopy}>{d.copy}</button>
+						<label className="credit-toggle">
+							<input
+								type="checkbox"
+								checked={showCredit}
+								onChange={(e) => changeCredit(e.target.checked)}
+							/>
+							{d.credit}
+						</label>
 					</div>
 
 					{error ? <p className="status status-error">{error}</p> : null}
@@ -266,6 +293,7 @@ function App() {
 							contentHtml={preview.contentHtml}
 							sourceUrl={preview.sourceUrl}
 							qrUrl={preview.qrUrl}
+							showCredit={showCredit}
 							paperTheme={paperTheme}
 						/>
 					</div>
