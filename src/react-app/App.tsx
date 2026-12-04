@@ -10,6 +10,7 @@ import { renderMarkdown } from "./src/lib/markdown";
 import { extractFirstHttpUrl } from "./src/lib/extract-url";
 import { resolvePreview } from "./src/lib/preview-mode";
 import { API_FETCH_PATH } from "../shared/paths";
+import { track } from "./src/lib/track";
 import {
 	LANGS,
 	getLang,
@@ -51,6 +52,7 @@ function App() {
 	}, [lang]);
 
 	function changeLang(next: Lang) {
+		track(`sn_lang:${next}`);
 		setLang(next);
 		setLangState(next);
 		setError(null);
@@ -90,6 +92,7 @@ function App() {
 		url.searchParams.delete("url");
 		url.searchParams.delete("text");
 		history.replaceState(null, "", url);
+		track("sn_via_bookmarklet");
 		setUrlInput(shared);
 		void handleFetchUrl(shared);
 		// Run once on first load
@@ -138,7 +141,9 @@ function App() {
 			const parsed = extractFromHtml(data.html, data.finalUrl);
 			setExtracted(parsed);
 			setNotice(d.okFetched);
+			track("sn_fetch_ok");
 		} catch (err) {
+			track("sn_fetch_fail");
 			setError(err instanceof Error ? err.message : d.errFetch);
 		} finally {
 			setLoading(false);
@@ -158,7 +163,11 @@ function App() {
 			});
 			await copyBlobToClipboard(blob);
 			setNotice(d.okCopied);
+			track(
+				`sn_copy_ok:${markdownInput.trim() ? "markdown" : extracted ? "url" : "empty"}`,
+			);
 		} catch (err) {
+			track("sn_copy_fail");
 			setError(err instanceof Error ? err.message : d.errCopy);
 		}
 	}
@@ -227,7 +236,10 @@ function App() {
 								type="button"
 								className={paperTheme === theme ? "selected" : ""}
 								aria-pressed={paperTheme === theme}
-								onClick={() => setPaperTheme(theme)}
+								onClick={() => {
+									setPaperTheme(theme);
+									track(`sn_theme:${theme}`);
+								}}
 							>
 								{d.themes[theme]}
 							</button>
